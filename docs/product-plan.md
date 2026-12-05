@@ -59,7 +59,7 @@ Exit criteria: a pull request merged to `main` deploys automatically, and the ex
 Goal: one person can quickly assemble an experience flow, track the main aspects of each moment, and keep the result.
 
 - Grid view: lanes and tracks by moments, grouped into phases, with journey and blueprint presets
-- Rapid assembly: type and continue, paste a list, insert, reorder, and group into phases, all by keyboard
+- Rapid assembly: type and continue, paste a list, insert, reorder, and group into phases, all by touch or by keyboard
 - Create, edit, move, and delete cards (nodes) in place
 - Lane, phase, and moment management (add, rename, reorder, hide, remove)
 - Flows: create, set the active flow, assign nodes, branch a variant, and focus a flow on the grid
