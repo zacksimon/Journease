@@ -1,6 +1,6 @@
 # Guidance for AI coding agents
 
-Journease is a planned journey mapping and service blueprint tool: a static, local-first web app on GitHub Pages, built around a JSON map document of nodes assigned to flows. The repository currently contains documentation only.
+Journease is a planned journey mapping and service blueprint tool: a static web app on GitHub Pages, built around a JSON map document of nodes assigned to flows. The repository currently contains documentation only.
 
 ## Read first
 
@@ -15,8 +15,8 @@ Journease is a planned journey mapping and service blueprint tool: a static, loc
 - `packages/core` stays free of browser and framework dependencies.
 - Persistence goes through the storage adapter interface.
 - Any change to the document shape updates `docs/data-model.md` in the same pull request and follows the schema change rules in `docs/sdlc.md`.
-- No secrets in the repository or client bundle. The Google OAuth client ID is public, and a client secret must never be added.
-- Keep sign-in optional. Local use must not depend on the network.
+- No secrets in the repository or client bundle. Public identifiers such as an OAuth client ID or Firebase web config are fine. Client secrets and service account keys must never be added.
+- Phase 1 is a local editor with no sign-in. From Phase 2, Google sign-in is planned to be required, with maps stored on a server (likely Firebase). Keep authentication and persistence behind their own modules so that change stays contained.
 - Interface work must be keyboard accessible.
 
 ## Conventions

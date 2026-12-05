@@ -15,8 +15,8 @@ Journey maps and blueprints are usually drawings. They go stale, they cannot be 
 - **Nodes.** One thing that happens, exists, or is felt at a point in the experience: a customer action, a touchpoint, a backstage task, a system, a pain point.
 - **Flows.** Named, ordered paths through nodes. A node can belong to many flows, so shared moments are modeled once and branches become visible.
 - **An open JSON core.** Each map is a single `.journease.json` file with a published, versioned schema.
-- **Local first.** The app works in the browser with no account. Google sign-in adds sync to the user's own Google Drive.
-- **Static hosting.** The app is served from GitHub Pages, with no server to run.
+- **Google sign-in and cloud storage.** The first version is a local editor. After that, Google sign-in becomes required and maps are stored on a server, likely Firebase. The details are still to be decided.
+- **Static hosting.** The app itself is served from GitHub Pages.
 
 A small taste of the format:
 
@@ -53,7 +53,7 @@ A small taste of the format:
 | --- | --- |
 | 0. Foundations | Repository builds, tests, and deploys. Schema v1 defined in code. |
 | 1. Local editor (MVP) | Build a real blueprint in the browser, with flows, undo, local saving, and JSON import and export |
-| 2. Sign-in, sync, and sharing | Google sign-in, Google Drive storage, image and PDF export |
+| 2. Accounts and cloud storage | Required Google sign-in, maps stored on a server (likely Firebase), sharing, image and PDF export |
 | 3. Depth | Graph and table views, links, personas, evidence, opportunities, current and future state |
 | 4. Collaboration and ecosystem | Comments, history, real-time editing, integrations, CLI, AI assistance |
 

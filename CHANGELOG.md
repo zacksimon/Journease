@@ -7,5 +7,6 @@ Notable changes to Journease are recorded here. The format follows [Keep a Chang
 ### Added
 
 - Product vision, product plan, data model draft, architecture, and SDLC documentation
+- Direction for required Google sign-in and server-side storage (likely Firebase), with details deferred to Phase 2
 - Initial architecture decision records
 - Contributing guide, issue templates, and pull request template

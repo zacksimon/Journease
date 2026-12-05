@@ -35,6 +35,6 @@ What becomes easier, what becomes harder, and what we will need to revisit.
 
 | Record | Status |
 | --- | --- |
-| [0001: Static, local-first application on GitHub Pages](0001-static-local-first-app.md) | Proposed |
+| [0001: Static application on GitHub Pages](0001-static-app-on-github-pages.md) | Proposed |
 | [0002: A normalized JSON document as the core](0002-json-document-core.md) | Proposed |
-| [0003: Google Identity Services with Google Drive storage](0003-google-identity-and-drive-storage.md) | Proposed |
+| [0003: Required Google sign-in with server-side storage](0003-google-sign-in-and-server-storage.md) | Proposed |

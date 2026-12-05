@@ -6,14 +6,15 @@ Status: draft for review. Dates are deliberately absent, since each phase ends w
 
 ## Product summary
 
-Journease is a browser-based tool for building user journey maps and service blueprints. An experience is modeled as **nodes** assigned to **flows**, stored in an open **JSON document**, and shown through several views. It is hosted as a static site on GitHub Pages, works locally without an account, and uses Google sign-in to sync maps to the user's own Google Drive.
+Journease is a browser-based tool for building user journey maps and service blueprints. An experience is modeled as **nodes** assigned to **flows**, stored in an open **JSON document**, and shown through several views. The app is hosted as a static site on GitHub Pages. The first version is a local editor. After that, Google sign-in becomes required and maps are stored on a server, likely Firebase.
 
 ## Constraints that shape the plan
 
 | Constraint | Consequence |
 | --- | --- |
-| Hosted on GitHub Pages | Static files only. No server code, no server-side secrets, no response headers we control. |
-| Google auth | Sign-in and authorization happen entirely in the browser through Google Identity Services. |
+| Hosted on GitHub Pages | The app is static files only. Anything that needs a server (accounts, stored data) comes from a hosted service the app calls from the browser. |
+| Google auth, required in the future | Phase 1 can ship without accounts. From Phase 2 the app is designed around a signed-in user. |
+| Server-side storage, likely Firebase | The choice and its details are deferred to the start of Phase 2. Until then, persistence stays behind an adapter so the choice remains open. |
 | JSON at the core | The schema and the operations on it are designed and tested before the interface. |
 | Small team | Each phase must leave something usable. Prefer libraries over custom infrastructure. |
 
@@ -66,21 +67,25 @@ Goal: one person can build a real blueprint in the browser and keep it.
 - Starter templates: blank journey map, blank service blueprint, one worked example
 - Multiple maps in a local library
 
-Out of scope for this phase: accounts, sync, sharing, graph view, image export.
+Out of scope for this phase: accounts, sync, sharing, graph view, image export. Maps made in this phase live only in the browser, and Phase 2 provides a way to bring them into an account.
 
 Exit criteria: the worked example can be rebuilt from blank using only the interface, survives a reload, and round-trips through export and import unchanged.
 
-### Phase 2: Sign-in, sync, and sharing
+### Phase 2: Accounts and cloud storage
 
-Goal: maps follow the user across devices and can be shown to other people.
+Goal: every user has an account, and maps follow them across devices and can be shown to other people.
 
-- Google sign-in
-- Google Drive storage: save, open, and list maps as `.journease.json` files in the user's Drive
-- Conflict detection when a file changed elsewhere, with a choice to keep either or both
+This phase starts with a decision record that settles the backend. The working assumption is Firebase (Authentication plus a database), described in [ADR 0003](adr/0003-google-sign-in-and-server-storage.md).
+
+- Google sign-in, required to use the app
+- Maps stored on the server, tied to the signed-in user
+- Access rules enforced by the server: private by default, with sharing by invitation
+- Import of local maps from Phase 1 into the account
+- Handling for edits made on two devices, at minimum detecting the conflict and letting the user choose
 - Export to PNG, SVG, and PDF
 - Read-only presentation mode for a flow
-- Sharing through Drive permissions (people the file is shared with can open it in Journease)
-- Privacy policy and terms pages, which Google requires for a published OAuth app
+- Share a map with another Google account, with view or edit access
+- Privacy policy and terms pages, and a way for a user to export and delete their data
 
 Exit criteria: a map created on one device opens on another after sign-in, and a second Google account can open a shared map.
 
@@ -108,7 +113,7 @@ Goal: teams work on maps together, and maps connect to other tools.
 
 - Comments on nodes
 - Named versions and history
-- Real-time co-editing (this requires a sync service, see [architecture](architecture.md#growth-path))
+- Real-time co-editing, building on the Phase 2 backend (see [architecture](architecture.md#growth-path))
 - Issue tracker links for opportunities (GitHub Issues first)
 - Embeddable read-only viewer
 - Command line tool: validate, convert, diff
@@ -144,9 +149,11 @@ Usage analytics can be considered after Phase 2, and only with a privacy-respect
 | --- | --- |
 | The model is too rigid or too loose for real maps | Rebuild real blueprints as fixtures during Phase 0, before interface work |
 | Grid editing performance on large maps | Set a size budget (for example 500 nodes) and test against it from Phase 1 |
-| Browser-only Google auth has short-lived tokens and changing browser privacy rules | Keep sign-in optional, isolate it behind one module, and re-verify against current Google documentation when Phase 2 starts |
-| Google OAuth verification takes longer than expected | Use the narrowest Drive scope, and start the consent screen and policy pages early in Phase 2 |
-| Real-time collaboration needs a backend that GitHub Pages cannot host | Defer to Phase 4, and keep storage behind an adapter so a sync service can be added without rewriting the app |
+| Required sign-in adds friction for first-time visitors | Consider a read-only demo map on the landing page that needs no account |
+| The backend choice is deferred, and early code could assume local-only storage | Keep persistence and authentication behind their own modules from Phase 1, and write the Phase 2 decision record before building on it |
+| Holding user data brings cost and responsibility (quotas, billing, access rules, privacy, deletion requests) | Budget alerts, access rules tested in CI, and privacy and data handling documents written before launch |
+| Dependence on one backend vendor | The map stays a portable JSON document, export is always available, and vendor calls stay inside the storage and auth modules |
+| Sign-in setup details (consent screen, authorized domains, browser privacy changes) shift over time | Re-verify against current Google and Firebase documentation when Phase 2 starts |
 | Scope creep from a wide vision | Each phase has exit criteria, and new ideas go to the vision document first |
 
 ## Open decisions
@@ -154,7 +161,7 @@ Usage analytics can be considered after Phase 2, and only with a privacy-respect
 These need an owner's call. Each has a recommendation so work is not blocked.
 
 1. **License.** The repository is public and has no license. Recommendation: choose before accepting outside contributions (MIT or Apache-2.0 for permissive, AGPL-3.0 if hosted forks should stay open).
-2. **Storage after sign-in.** Recommendation: Google Drive with the per-file scope, as described in [ADR 0003](adr/0003-google-identity-and-drive-storage.md). The alternative is Firebase (Auth plus Firestore), which brings real-time sync sooner at the cost of a hosted database and usage limits.
+2. **Backend for accounts and storage.** Direction: required Google sign-in with server-side storage, likely Firebase. The specifics (which database, how maps are laid out in it, sharing model, offline behavior, cost limits) are deferred to the start of Phase 2. See [ADR 0003](adr/0003-google-sign-in-and-server-storage.md) for the questions to settle.
 3. **Custom domain.** Recommendation: start on the default `github.io` address and move to a custom domain before promoting the product, for the reasons in [architecture](architecture.md#hosting).
 4. **Naming of the time axis.** "Phase" and "moment" are working names. Alternatives are "stage" and "step".
 5. **Interface framework and canvas library.** Recommendation in [architecture](architecture.md#technology-choices), to be confirmed with a short spike in Phase 0.

@@ -107,16 +107,16 @@ Supporting automation:
 
 - **Production.** Every merge to `main` builds the app and deploys it to GitHub Pages using the official Pages actions, through the `github-pages` environment. Pages is set to deploy from GitHub Actions, not from a branch.
 - **Previews.** GitHub Pages does not provide per-pull-request previews. To begin with, each pull request uploads the built site as a workflow artifact that can be downloaded and served locally. If previews become important, options are publishing each pull request to a subfolder or using a host that has previews built in.
-- **Rollback.** Revert the offending commit on `main`, which redeploys the previous state. Because data lives in the user's browser and Drive, a rollback must never be paired with a schema downgrade (see below).
+- **Rollback.** Revert the offending commit on `main`, which redeploys the previous state. Because saved maps outlive any deployment, a rollback must never be paired with a schema downgrade (see below).
 - **Feature flags.** Unfinished features merge behind simple build-time or local-storage flags, so `main` stays releasable.
 
 ### Configuration
 
-There are no server-side secrets, because there is no server. Build-time configuration is passed as environment variables.
+The app is static, so nothing secret can be part of the build. Build-time configuration is passed as environment variables.
 
 | Setting | Where it lives | Notes |
 | --- | --- | --- |
-| Google OAuth client ID | Repository variable | Public by design. Never put a client secret in this repository or in the build. |
+| Backend web config (for example the Firebase project config or an OAuth client ID) | Repository variable | Public by design. Access is controlled by server-side rules, not by hiding these values. Never put a client secret or service account key in this repository or in the build. |
 | Base path | Build config | `/Journease/` on the default Pages address, `/` on a custom domain |
 
 ## Versioning and releases
@@ -155,7 +155,7 @@ Map files are long lived and may be stored where we cannot reach them, so schema
 | Accessibility | Automated checks in end-to-end runs, and a manual keyboard and screen reader pass before each phase release | axe |
 | Performance | Large generated fixture against the 500-node budget | Playwright traces |
 
-Google sign-in and Drive are tested against a mocked adapter in CI, with a short manual check against the real services before each release that touches them.
+Sign-in and server storage are tested in CI against a mocked adapter or a local emulator, and server access rules get their own tests. A short manual check against the real services comes before each release that touches them.
 
 ## Documentation
 
@@ -174,11 +174,13 @@ Google sign-in and Drive are tested against a mocked adapter in CI, with a short
 ## Security and privacy
 
 - No secrets in the repository or the client bundle
-- Request the narrowest OAuth scope that works, and request it only when the user chooses to connect Drive
+- Request only basic profile information at sign-in, and no wider Google scopes unless a feature needs them
+- Once data is stored on a server: access rules deny by default, are reviewed like code, and are tested in CI
+- Backend changes (rules, indexes, configuration) are kept in the repository and deployed through a workflow, not edited by hand in a console
 - Content security policy set in the page, since Pages cannot send custom headers
 - Treat imported files as untrusted input: validate before use, and sanitize any rich text before rendering
 - A `SECURITY.md` with a private reporting route is added before the first public release
-- A privacy policy is published before the OAuth app leaves testing mode
+- A privacy policy, and a documented way for users to export and delete their data, are published before sign-in is opened to the public
 
 ## Working with AI agents
 
@@ -211,6 +213,8 @@ And in code, through pull requests:
 
 Before Phase 2:
 
-- [ ] Create a Google Cloud project and OAuth client, and register the Pages origin and localhost
+- [ ] Write the backend decision record (ADR 0003 follow-up)
+- [ ] Create the backend project (likely Firebase), enable Google sign-in, and authorize the Pages domain and localhost
+- [ ] Set up a separate backend project or emulator for development and tests, plus budget alerts
 - [ ] Decide on a custom domain
 - [ ] Publish privacy policy and terms pages

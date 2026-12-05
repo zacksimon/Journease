@@ -36,7 +36,7 @@ Journease treats a service experience as **structured data first and a picture s
 
 1. **Data first.** The JSON document is the product's center of gravity. Every feature should read from it and write to it through the same small set of operations.
 2. **Open by default.** The file format is documented, versioned, and portable. Users can leave with their data at any time.
-3. **Local first.** The app works without an account or a network connection. Sign-in adds sync and sharing, and it is never a gate to basic use.
+3. **One account, your data.** People sign in with Google, and their maps are stored on a server so they are available on any device and can be shared. Users can always export what they have made.
 4. **Many views, one model.** A new visualization should not require new data, and new data should show up in every view that can express it.
 5. **Structure without rigidity.** Sensible defaults for journey maps and blueprints, with node kinds, lanes, and properties that teams can adapt.
 6. **Evidence over opinion.** Make it easy to attach the research, metrics, and artifacts that justify what the map claims.
@@ -101,7 +101,7 @@ The capability areas below are grouped by theme rather than priority.
 
 ### Integrations
 
-- Google Drive for storage and sharing
+- Google Drive: export maps to Drive and import from it
 - Issue trackers (GitHub Issues, Jira, Linear): link opportunities to tickets and show status on the map
 - Design tools (Figma, FigJam): link or push frames
 - Research repositories and note tools: link evidence at the source

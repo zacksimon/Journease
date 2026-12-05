@@ -4,7 +4,7 @@ This describes the intended technical shape of Journease. Nothing here is built 
 
 ## Overview
 
-Journease is a static single-page application. All logic runs in the browser. There is no Journease server in the first three phases.
+Journease is a static single-page application, and all application logic runs in the browser. Phase 1 is a local editor with no backend. From Phase 2, Google sign-in is required and maps are stored on a hosted backend, likely Firebase, which the app calls directly from the browser.
 
 ```
 +--------------------------------------------------------------+
@@ -22,16 +22,16 @@ Journease is a static single-page application. All logic runs in the browser. Th
 |     |       |       |                                        |
 +-----|-------|-------|----------------------------------------+
       v       v       v
-  IndexedDB  File   Google Drive  (later: sync service)
-            import/  (after Google
-            export    sign-in)
+  IndexedDB  File   Hosted backend, likely Firebase
+  (Phase 1,  import/  (Phase 2: Google sign-in,
+  then cache) export   maps stored per user)
 ```
 
 Three boundaries matter:
 
 1. **`core` knows nothing about the interface or storage.** It is plain TypeScript with no browser dependencies, so it also runs in Node for the command line tool, tests, and an MCP server.
 2. **The app changes documents only through `core` operations.** No view writes to the document directly.
-3. **Persistence sits behind a storage adapter interface.** The app does not know whether a map came from IndexedDB, a file, or Drive.
+3. **Persistence sits behind a storage adapter interface.** The app does not know whether a map came from IndexedDB, a file, or the backend. Authentication sits behind a similar boundary.
 
 ## Planned repository layout
 
@@ -84,21 +84,27 @@ Things to account for:
 
 ## Authentication and authorization
 
-Google sign-in runs fully in the browser using Google Identity Services. See [ADR 0003](adr/0003-google-identity-and-drive-storage.md).
+The direction is required Google sign-in backed by a hosted service, likely Firebase Authentication. See [ADR 0003](adr/0003-google-sign-in-and-server-storage.md). The design is deferred to the start of Phase 2, and this section records what is already known.
 
-How it fits together:
+- **Phase 1 has no sign-in.** It is a local editor, and it exists to prove the model and the editing experience.
+- **From Phase 2, sign-in is required.** The app is designed around a signed-in user, and there is one storage path, not a signed-out mode maintained in parallel.
+- **A static site can do this.** The browser talks to the authentication service directly. The service's web configuration is public by design, and the Pages domain is registered with it as an authorized domain.
+- **Protection comes from server-side rules.** Because the client is public code, every read and write is checked by the backend against the signed-in user. Rules deny by default, live in this repository, and are tested.
+- **Only basic profile information is requested** at sign-in (name, email, picture), with no wider Google scopes unless a later feature needs them.
+- **The project becomes a holder of user data**, which brings a privacy policy, export and deletion, and cost monitoring into scope.
 
-- An OAuth client of type "Web application" is created in a Google Cloud project. Its client ID is public and is compiled into the app. There is no client secret in a browser-only flow.
-- The Pages origin and `http://localhost:<port>` are registered as authorized JavaScript origins.
-- The app requests an access token for the narrowest Drive scope that works, `drive.file`, which covers only files the app created or the user explicitly opened with it.
-- Tokens obtained in the browser are short lived (about an hour) and there is no refresh token without a server. The app requests a new token when needed and keeps working locally if that fails.
+Setup details (consent screen, authorized domains, browser sign-in behavior) change over time, so they should be checked against current Google and Firebase documentation when Phase 2 starts.
 
-What this means for the product:
+The authentication boundary the app codes against is small:
 
-- **Sign-in is optional.** Without it, everything works against local storage and file export.
-- **There is no Journease account system.** "Signing in" means granting the app access to the user's own Drive. Access control on shared maps is whatever Google Drive enforces on the file.
-- **The app holds no user data on our side.** Maps live in the browser and in the user's Drive.
-- **Google's requirements apply.** A published OAuth app needs a consent screen, a privacy policy, and a homepage on a verified domain. Scope sensitivity levels, verification rules, and the browser sign-in mechanics change over time, so they should be checked against current Google documentation at the start of Phase 2.
+```ts
+interface AuthProvider {
+  currentUser(): User | null;
+  onChange(listener: (user: User | null) => void): () => void;
+  signIn(): Promise<User>;
+  signOut(): Promise<void>;
+}
+```
 
 ## Storage
 
@@ -113,14 +119,13 @@ interface StorageAdapter {
 
 | Adapter | Phase | Behavior |
 | --- | --- | --- |
-| IndexedDB | 1 | Default. Every change is saved locally, so the app works offline and without an account. |
-| File | 1 | Import and export of `.journease.json`. Where the browser supports it, open and save in place. |
-| Google Drive | 2 | One Drive file per map. Saves are debounced. `baseRevision` lets the adapter detect that the file changed elsewhere. |
-| Sync service | 4 | Real-time collaboration. See below. |
+| IndexedDB | 1 | The only store in Phase 1. Afterward it may serve as a local cache, depending on the offline decision. |
+| File | 1 | Import and export of `.journease.json`. This stays available in every phase, so users can always take their data with them. |
+| Hosted backend | 2 | Maps stored per signed-in user, with sharing enforced by server-side rules. Likely Firebase. |
 
-The local copy is always written first. Remote adapters sync from it, which keeps editing responsive and makes a failed network call recoverable.
+Questions left for the Phase 2 decision record include which database to use, whether a map is stored as one record or split into parts, how offline editing and conflicts are handled, and how Phase 1 maps are imported into an account. The interface above is a starting point, and it may gain a subscription method if the backend pushes live changes.
 
-**Conflicts.** In Phase 2, when the Drive revision differs from the one the local copy was based on, the app stops and asks the user to keep theirs, take the remote one, or save a copy. Because changes are recorded as patches against stable IDs, an automatic three-way merge is a realistic later improvement.
+**Conflicts.** `baseRevision` lets an adapter detect that a map changed elsewhere since it was loaded. The minimum behavior is to stop and ask the user which version to keep. Because changes are recorded as patches against stable IDs, automatic merging and real-time editing are realistic later steps.
 
 ## Rendering and views
 
@@ -132,18 +137,18 @@ Image and PDF export render the same view components to SVG, so exports match wh
 
 - **Performance.** Budget: smooth editing on a map of 500 nodes on a mid-range laptop. Measured from Phase 1 with a generated large fixture.
 - **Accessibility.** Target WCAG 2.2 AA. The grid follows established keyboard patterns for grids, and the outline and table views provide non-spatial ways to read and edit a map.
-- **Privacy.** No analytics or third-party requests by default. Google is contacted only after the user chooses to sign in.
-- **Resilience.** Local-first saving, validation on every load, and a backup copy before any migration.
+- **Privacy.** No analytics by default. Third-party requests are limited to sign-in and the storage backend, and what is collected is documented before Phase 2 ships.
+- **Resilience.** Validation on every load, a backup copy before any migration, and no loss of in-progress edits when a save fails.
 
 ## Growth path
 
-GitHub Pages cannot host server code, and some later features need it. The intended sequence keeps the static app as the product and adds services only when a feature needs one.
+The Phase 2 backend is the base for later server-dependent features. The static app stays the product, and services are added only when a feature needs one.
 
 | Need | Option |
 | --- | --- |
-| Real-time co-editing | A CRDT library such as Yjs in the client, with a hosted relay or a serverless WebSocket service. The document's keyed, normalized shape maps well to CRDT maps. |
-| Accounts, roles, and server-enforced access | A backend-as-a-service (Firebase or Supabase), both of which support Google sign-in and work with a static front end |
-| Integrations that need secrets (issue trackers, AI providers) | Small serverless functions, or user-supplied tokens kept in the browser for personal use |
-| Refresh tokens and long sessions | A minimal token exchange service |
+| Real-time co-editing | Live updates from the backend database, or a CRDT library such as Yjs with a relay. The document's keyed, normalized shape suits both. |
+| Roles, teams, and workspaces | Extensions of the Phase 2 access rules and data layout |
+| Integrations that need secrets (issue trackers, AI providers) | Serverless functions on the backend platform |
+| Front-end needs that Pages cannot meet (custom headers, route rewrites, preview deployments) | Move the static build to the backend provider's hosting, which is a deployment change only |
 
-The storage adapter boundary and the patch-based change model are what keep these additions from requiring a rewrite.
+The storage and authentication boundaries, together with the patch-based change model, are what keep these additions from requiring a rewrite.
