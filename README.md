@@ -15,6 +15,7 @@ Journey maps and blueprints are usually drawings. They go stale, they cannot be 
 - **Nodes.** One thing that happens, exists, or is felt at a point in the experience: a customer action, a touchpoint, a backstage task, a system, a pain point.
 - **Flows.** Named, ordered paths through nodes. A node can belong to many flows, so shared moments are modeled once and branches become visible.
 - **Tracked aspects.** For every moment, record things like emotion, channel, duration, owner, and status, and see each as a track across the whole flow.
+- **Mobile first.** A step-by-step layout designed for phones and touch, with the full grid on larger screens.
 - **An open JSON core.** Each map is a single `.journease.json` file with a published, versioned schema.
 - **Google sign-in and cloud storage.** The first version is a local editor. After that, Google sign-in becomes required and maps are stored on a server, likely Firebase. The details are still to be decided.
 - **Static hosting.** The app itself is served from GitHub Pages.

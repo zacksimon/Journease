@@ -16,6 +16,7 @@ Journease is a browser-based tool for building user journey maps and service blu
 | Google auth, required in the future | Phase 1 can ship without accounts. From Phase 2 the app is designed around a signed-in user. |
 | Server-side storage, likely Firebase | The choice and its details are deferred to the start of Phase 2. Until then, persistence stays behind an adapter so the choice remains open. |
 | JSON at the core | The schema and the operations on it are designed and tested before the interface. |
+| Mobile first | The primary layout is a step-by-step view that fits a phone, and the wide grid is a second layout over the same map. Interactions cannot rely on hover, right-click, or a physical keyboard. |
 | Small team | Each phase must leave something usable. Prefer libraries over custom infrastructure. |
 
 ## Core concepts
@@ -64,6 +65,7 @@ Goal: one person can quickly assemble an experience flow, track the main aspects
 - Flows: create, set the active flow, assign nodes, branch a variant, and focus a flow on the grid
 - Tracks for the built-in aspects (emotion, channel, thought or quote, duration, owner, status), with fast entry and a display suited to each type
 - Moment panel showing everything at one moment, and a card detail panel
+- Mobile-first layout: a step list and moment page for small screens, and the grid for larger ones, both fully usable by touch
 - Undo and redo
 - Automatic local persistence (IndexedDB)
 - JSON import and export, with validation errors shown clearly
@@ -72,7 +74,7 @@ Goal: one person can quickly assemble an experience flow, track the main aspects
 
 Out of scope for this phase: accounts, sync, sharing, graph view, image export. Maps made in this phase live only in the browser, and Phase 2 provides a way to bring them into an account.
 
-Exit criteria: acceptance scenarios 1 to 5 in the [requirements](requirements.md#acceptance-scenarios) pass, and the worked example survives a reload and round-trips through export and import unchanged.
+Exit criteria: acceptance scenarios 1 to 5 and 7 in the [requirements](requirements.md#acceptance-scenarios) pass, and the worked example survives a reload and round-trips through export and import unchanged.
 
 ### Phase 2: Accounts and cloud storage
 
@@ -144,7 +146,8 @@ Early on, with no analytics backend, the measures are qualitative and manual.
 | Is the model expressive enough? | Three or more real, published blueprints rebuilt in Journease without workarounds |
 | Is the editor fast enough? | Time for a new user to produce a 5-phase, 5-lane blueprint from a template |
 | Is the data portable? | Example maps round-trip through export, external edit, and import in CI |
-| Is it accessible? | Core editing tasks completed by keyboard alone, and automated accessibility checks pass |
+| Does it work on a phone? | The same blueprint task completed on a phone, with the time compared to a laptop |
+| Is it accessible? | Core editing tasks completed by keyboard alone and by touch alone, and automated accessibility checks pass |
 
 Usage analytics can be considered after Phase 2, and only with a privacy-respecting approach that is documented before it ships.
 
@@ -153,6 +156,8 @@ Usage analytics can be considered after Phase 2, and only with a privacy-respect
 | Risk | Mitigation |
 | --- | --- |
 | The model is too rigid or too loose for real maps | Rebuild real blueprints as fixtures during Phase 0, before interface work |
+| A dense grid is hard to use on a small screen | Make the step list and moment page the primary phone layout, design them first, and test on real phones from the first prototype |
+| Maintaining two layouts doubles interface work | Both layouts share the same components for cards, values, and editors, and differ only in arrangement |
 | Grid editing performance on large maps | Set a size budget (for example 500 nodes) and test against it from Phase 1 |
 | Required sign-in adds friction for first-time visitors | Consider a read-only demo map on the landing page that needs no account |
 | The backend choice is deferred, and early code could assume local-only storage | Keep persistence and authentication behind their own modules from Phase 1, and write the Phase 2 decision record before building on it |

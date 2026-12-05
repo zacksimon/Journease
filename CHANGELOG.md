@@ -9,5 +9,6 @@ Notable changes to Journease are recorded here. The format follows [Keep a Chang
 - Product vision, product plan, data model draft, architecture, and SDLC documentation
 - Direction for required Google sign-in and server-side storage (likely Firebase), with details deferred to Phase 2
 - Product requirements for the user flow and functionality, including rapid flow assembly and tracked aspects per moment
+- Mobile-first requirements: a step list and moment page for phones alongside the grid
 - Initial architecture decision records
 - Contributing guide, issue templates, and pull request template

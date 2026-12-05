@@ -11,6 +11,8 @@ Requirements are suggestions until reviewed. Each has an ID so it can be discuss
 
 Everything else in this document supports one of these two.
 
+Both outcomes have to hold on a phone. Journease is designed **mobile first**: each feature is designed for a small touch screen before it is extended for larger screens, so the phone experience is a full one and not a cut-down viewer.
+
 ## What we borrow from existing practice
 
 Journey maps and service blueprints have settled conventions. Journease should feel familiar to people who know them, and it should guide people who do not.
@@ -78,7 +80,7 @@ This is the journey of a person using Journease, from arrival to an up-to-date m
 | 11. Share | Presents a flow, exports an image or file, or (Phase 2) shares the map | Produces output that matches the screen |
 | 12. Maintain | Returns to update statuses, values, and steps as the service changes | Shows what changed since last time (later phase) |
 
-A first-time user should be able to complete steps 2 to 7 for a ten-step experience in about ten minutes.
+A first-time user should be able to complete steps 2 to 7 for a ten-step experience in about ten minutes, on a phone or on a laptop.
 
 ## Functional requirements
 
@@ -97,6 +99,31 @@ Priority uses **Must**, **Should**, and **Could**. Phase refers to the [roadmap]
 | LIB-7 | The user can save any map as a personal template | Could | 3 |
 | LIB-8 | The user can search and sort the library | Could | 2 |
 
+### Mobile-first layout
+
+A wide grid does not fit a phone, so the same map is shown in two layouts. They are two presentations of one map, and the user can do the core work in either.
+
+- **Step layout (small screens, and available everywhere).** The active flow is a vertical list of steps grouped by phase. Opening a step shows that moment as a single scrolling page: its customer action, its tracked aspects as a form, and its cards grouped by lane. Swiping left or right moves to the previous or next moment.
+- **Grid layout (larger screens, and available on phones in landscape or by choice).** The full lanes-by-moments view, for seeing the whole experience at once.
+
+| ID | Requirement | Priority | Phase |
+| --- | --- | --- | --- |
+| MOB-1 | Every Must requirement in sections A to E can be completed on a phone-sized screen (360 pixels wide) with touch alone | Must | 1 |
+| MOB-2 | **Step list.** On small screens the default view of a map is the active flow as a vertical list of steps under phase headings, with a compact summary of each step's tracked values | Must | 1 |
+| MOB-3 | **Add at the bottom.** A persistent "add step" field sits within thumb reach. The on-screen keyboard's Enter or Next key adds the step and keeps the field focused, so steps can be entered one after another. | Must | 1 |
+| MOB-4 | **Moment page.** Tapping a step opens its moment as one page with everything about it, and swiping moves between moments in flow order | Must | 1 |
+| MOB-5 | **Touch-sized value entry.** Tracked aspects are set with controls suited to touch: tappable faces or a stepper for scores, chips for choices and status, a duration picker, a toggle for flags | Must | 1 |
+| MOB-6 | **Reorder by touch.** Steps are reordered with a drag handle after a long press, and every drag has a menu alternative ("move up", "move to phase") | Must | 1 |
+| MOB-7 | **No hover.** Nothing depends on hovering. Every action is reachable by tap, through visible controls or a per-item menu. | Must | 1 |
+| MOB-8 | **Touch targets** are at least 44 by 44 points, with primary actions in the lower half of the screen | Must | 1 |
+| MOB-9 | **Flow switcher.** The active flow is shown in the header and changed from a sheet that lists all flows | Must | 1 |
+| MOB-10 | **Overview on a phone.** A zoomed-out, pannable view of the whole map is available, with pinch to zoom, and tapping a moment opens its page | Should | 1 |
+| MOB-11 | **Tracks as strips.** On small screens a track can be viewed on its own as a horizontal strip across all moments (the emotion line, the channel sequence), which scrolls sideways | Should | 1 |
+| MOB-12 | **Adaptive, not separate.** Layout follows the available width, so tablets, split screens, and rotated phones get an appropriate layout without a separate app | Must | 1 |
+| MOB-13 | **Paste and share.** Pasting a list of steps works from the mobile clipboard, and exports go through the device's share sheet | Should | 2 |
+| MOB-14 | **Installable and tolerant of poor connections.** The app can be added to the home screen, opens quickly, and does not lose edits when the connection drops | Should | 2 |
+| MOB-15 | **Capture on the go.** A photo or voice note can be attached to a moment as evidence, for use during field observation | Could | 3 |
+
 ### B. Rapid flow assembly
 
 This is the part that has to feel fast.
@@ -113,7 +140,7 @@ This is the part that has to feel fast.
 | ASM-8 | **Group into phases.** The user can select a run of moments and group them into a phase, split a phase, and rename it | Must | 1 |
 | ASM-9 | **Duplicate.** The user can duplicate a card, a moment with its contents, or a run of moments | Should | 1 |
 | ASM-10 | **Multi-select and bulk actions.** Select several cards or moments to move, delete, tag, or set a value on all of them | Should | 1 |
-| ASM-11 | **Outline entry.** A side panel shows the active flow as a plain indented list (phases, then steps). Editing the list edits the map, which gives a writing-first way to assemble. | Should | 1 |
+| ASM-11 | **Step list on every screen.** The step list that is the default on phones (MOB-2) is also available as a side panel on larger screens. Editing the list edits the map, which gives a writing-first way to assemble. | Should | 1 |
 | ASM-12 | **Command menu.** A searchable menu of every action, opened with a keyboard shortcut | Should | 1 |
 | ASM-13 | **Reuse an existing step.** When adding a step to a flow, typing offers matching existing steps, so shared moments are reused, not duplicated | Should | 1 |
 | ASM-14 | **Paste a table.** Pasting rows and columns from a spreadsheet fills cells across lanes and moments | Could | 3 |
@@ -162,7 +189,7 @@ This is the second core outcome. An **aspect** is a named, typed thing recorded 
 | TRK-4 | A value can carry a short note explaining it (why the emotion is low at this step) | Must | 1 |
 | TRK-5 | Empty values are visibly empty, so gaps in what has been tracked are easy to spot | Must | 1 |
 | TRK-6 | Tracked values belong to their moment and move with it | Must | 1 |
-| TRK-7 | **Moment view.** Selecting a moment's header opens a panel showing everything at that moment in one place: its cards in every lane and all its tracked values, editable as a form | Should | 1 |
+| TRK-7 | **Moment view.** Selecting a moment opens everything at that moment in one place: its cards in every lane and all its tracked values, editable as a form. It is a full page on phones (MOB-4) and a side panel on larger screens. | Must | 1 |
 | TRK-8 | **Per-flow values.** Where flows differ in the same moment (the phone path feels worse than the app path), a tracked value can be set for a specific flow, and the track follows the focused flow | Should | 3 |
 | TRK-9 | **Custom aspects.** The user can define their own aspect by choosing a name, a type, and its options or range | Should | 3 |
 | TRK-10 | **Targets and thresholds.** A numeric aspect can have a target, and values are marked as meeting or missing it | Should | 3 |
@@ -261,23 +288,23 @@ Pain points, opportunities, and open questions are cards, not tracks, because a 
 
 | ID | Requirement |
 | --- | --- |
-| UX-1 | **Speed.** Creating a step, moving between cells, and setting a tracked value respond without perceptible delay on a map of 500 cards |
-| UX-2 | **Keyboard complete.** Everything in sections B to E can be done without a pointer, and shortcuts are discoverable in the interface |
+| UX-1 | **Speed.** Creating a step, moving between moments, and setting a tracked value respond without perceptible delay on a map of 500 cards, on a mid-range phone as well as a laptop |
+| UX-2 | **Complete by touch and by keyboard.** Everything in sections A to E can be done with touch alone, and with a keyboard alone. On larger screens, shortcuts are discoverable in the interface. |
 | UX-3 | **Nothing is lost.** Deleting structure (a lane, a moment, a flow) never silently deletes content, and every action can be undone |
 | UX-4 | **Progressive.** A new map shows few lanes and tracks. More structure is offered as the map grows, not demanded up front. |
 | UX-5 | **Readable when shared.** A map exported or presented is understandable by someone who has never used Journease, with a legend for tracks and flows |
 | UX-6 | **Accessible.** Color is never the only carrier of meaning (status, flows, and scores also use shape, label, or position), and the grid works with a screen reader |
-| UX-7 | **Works on a laptop screen.** Editing targets a laptop or desktop. Tablets and phones are for viewing in early phases. |
+| UX-7 | **Mobile first.** Each feature is designed for a phone first and then extended for wider screens. A feature is not complete until it works at 360 pixels wide. Wider screens add density and overview, and they do not hold exclusive core features. |
 
 ## Acceptance scenarios
 
 These describe the product working as intended, and they can become end-to-end tests.
 
 **1. Ten steps in two minutes (Phase 1)**
-Starting from a new journey map, the user types ten step names, pressing Enter after each. Ten moments exist in order, each with a customer action, all in the default flow. The user never used the pointer.
+Starting from a new journey map, the user types ten step names, pressing Enter after each. Ten moments exist in order, each with a customer action, all in the default flow. On a laptop, the user never used the pointer.
 
 **2. Tracking a flow (Phase 1)**
-With the ten steps in place, the user moves to the emotion track and enters a score for each moment using number keys, then moves to the channel track and sets each with a letter key. The emotion line and the channel chips are visible across the map. One moment is left without a channel and is visibly empty.
+With the ten steps in place, on a laptop, the user moves to the emotion track and enters a score for each moment using number keys, then moves to the channel track and sets each with a letter key. The emotion line and the channel chips are visible across the map. One moment is left without a channel and is visibly empty.
 
 **3. Turning a journey into a blueprint (Phase 1)**
 The user switches to blueprint mode, and frontstage, backstage, and support lanes appear with the three lines between layers. They add a staff action and a system under the fourth step. Switching back to journey mode hides those lanes without losing them.
@@ -291,7 +318,12 @@ The user moves step eight to position three and groups steps one to four into a 
 **6. Finding the problem (Phase 3)**
 The user turns on the emotion overlay and opens the summary. The two lowest moments are named, one of them has three pain points and no owner, and the gap check lists it.
 
+**7. Mapping on a phone (Phase 1)**
+On a phone, the user creates a new journey map and adds eight steps from the bottom field, pressing the keyboard's Next key after each. They open the third step, set its emotion by tapping a face and its channel by tapping a chip, and swipe to the fourth step to do the same. They long-press the last step and drag it to second place. They open the overview, pinch out to see the whole flow with its emotion line, and tap a moment to return to its page. No step required a hover, a right-click, or a physical keyboard.
+
 ## Out of scope for these requirements
+
+- Native iOS and Android apps. The mobile experience is the web app.
 
 - Free-form drawing, shapes, and connectors unrelated to the model
 - Executable process modeling
@@ -305,4 +337,4 @@ The user turns on the emotion overlay and opens the summary. The two lowest mome
 3. **How much of the blueprint structure should be visible at the start?** The proposal starts simple (customer actions and a few tracks) and reveals layers on demand. The alternative is to show the full blueprint skeleton from the first screen.
 4. **Is "status" a core idea?** Tracking how well each moment works today turns the map into something closer to a living service health view. It could be central to the product or a minor option.
 5. **Should measured values change over time?** Keeping a history of a metric per moment (TRK-15) is a significant step toward a monitoring tool, and it is placed late for that reason.
-6. **How important is the outline panel** (ASM-11) compared with typing directly in the grid? Building both is possible, and one of them should be the primary path.
+6. **Which mobile situations matter most?** The proposal treats the phone as a full editing surface built around the step list. If the main mobile use is capturing a journey in the field, photo and voice capture (MOB-15) should move earlier. If it is reviewing and presenting, the overview and presentation mode deserve more attention.

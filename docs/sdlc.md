@@ -42,7 +42,7 @@ An issue is ready when it states the user-facing outcome, has acceptance criteri
 
 - Acceptance criteria met
 - Tests added or updated, and all checks pass
-- Keyboard access and accessibility considered for any interface change
+- Interface changes work at phone width with touch, and with a keyboard, and accessibility has been considered
 - Documentation updated (user-facing docs, data model, or an ADR as applicable)
 - Changelog entry present for user-visible changes
 - Deployed from `main` and verified on the live site
@@ -93,7 +93,7 @@ A GitHub Actions workflow runs on every pull request and on pushes to `main`.
 | Unit tests | `core` operations, validation, migrations, and selectors, with a coverage threshold on `core` |
 | Schema check | Example maps validate, and the generated JSON Schema matches the committed copy |
 | Build | Production build of the web app |
-| End-to-end smoke | Playwright against the built app: create a map, add nodes, reload, export |
+| End-to-end smoke | Playwright against the built app, in a phone-sized touch profile and a desktop profile: create a map, add steps, track values, reload, export |
 | Accessibility | Automated axe checks on main screens within the end-to-end run |
 
 Supporting automation:
@@ -151,9 +151,10 @@ Map files are long lived and may be stored where we cannot reach them, so schema
 | Property-based | Operation invariants: a valid document stays valid after any operation, and applying the inverse patch restores the original | fast-check with Vitest |
 | Fixture | Example maps validate and round-trip through export and import unchanged | Vitest |
 | Component | Interactive components, with keyboard behavior | Vitest and Testing Library |
-| End-to-end | A few critical journeys in a real browser | Playwright |
+| End-to-end | The acceptance scenarios in a real browser, run in phone and desktop profiles | Playwright with device emulation |
+| Device | A manual pass on a real iPhone and a real Android phone before each phase release, since emulation does not catch on-screen keyboard and gesture problems | Manual |
 | Accessibility | Automated checks in end-to-end runs, and a manual keyboard and screen reader pass before each phase release | axe |
-| Performance | Large generated fixture against the 500-node budget | Playwright traces |
+| Performance | Large generated fixture against the 500-node budget, with CPU throttling to approximate a mid-range phone, and a bundle size budget | Playwright traces |
 
 Sign-in and server storage are tested in CI against a mocked adapter or a local emulator, and server access rules get their own tests. A short manual check against the real services comes before each release that touches them.
 

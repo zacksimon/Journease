@@ -63,7 +63,10 @@ These are recommendations to confirm in Phase 0. The preference throughout is fo
 | Interface | React | Large ecosystem for canvas and accessibility libraries |
 | Schema | Zod as the source, with JSON Schema generated from it | One definition gives types, runtime validation, and the published schema. TypeBox is a reasonable alternative. |
 | State | A small store (Zustand) holding the document, with Immer producing patches | Patches drive undo, history, and sync |
-| Grid view | Custom layout with CSS grid | The blueprint grid is the main surface and benefits from full control, including accessibility |
+| Step layout | Standard responsive components | The primary layout on phones: a step list and a moment page |
+| Grid view | Custom layout with CSS grid | The wide-screen layout. It benefits from full control, including accessibility. |
+| Styling | Mobile-first CSS with container queries | Base styles target a phone, and wider layouts are added on top |
+| Input | Pointer events, with a drag library that supports touch and keyboard | One code path for touch, mouse, and pen |
 | Graph view | React Flow (xyflow) | Phase 3. Check its license terms when adopting. |
 | Local storage | IndexedDB through a thin wrapper | Larger and more robust than localStorage |
 | Unit tests | Vitest | |
@@ -135,8 +138,10 @@ Image and PDF export render the same view components to SVG, so exports match wh
 
 ## Quality attributes
 
-- **Performance.** Budget: smooth editing on a map of 500 nodes on a mid-range laptop. Measured from Phase 1 with a generated large fixture.
-- **Accessibility.** Target WCAG 2.2 AA. The grid follows established keyboard patterns for grids, and the outline and table views provide non-spatial ways to read and edit a map.
+- **Mobile first.** The interface is designed at 360 pixels wide first. Layout adapts to available width, nothing depends on hover, and touch targets are at least 44 points. Views share components for cards, values, and editors, so the step layout and the grid stay consistent.
+- **Performance.** Budget: smooth editing on a map of 500 nodes on a mid-range phone and a mid-range laptop, and a small initial download so the app opens quickly on a mobile connection. Measured from Phase 1 with a generated large fixture and a bundle size budget.
+- **Accessibility.** Target WCAG 2.2 AA. The grid follows established keyboard patterns for grids, the step list and table views provide non-spatial ways to read and edit a map, and every drag interaction has a non-drag alternative.
+- **Installable.** A web app manifest and service worker (Phase 2) let the app be added to a home screen and tolerate a dropped connection.
 - **Privacy.** No analytics by default. Third-party requests are limited to sign-in and the storage backend, and what is collected is documented before Phase 2 ships.
 - **Resilience.** Validation on every load, a backup copy before any migration, and no loss of in-progress edits when a save fails.
 
