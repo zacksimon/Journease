@@ -1,6 +1,6 @@
 # Product plan
 
-This plan narrows the [vision](vision.md) into phases that can be built and shipped one at a time. It should be read with the [data model](data-model.md) and [architecture](architecture.md) documents.
+This plan narrows the [vision](vision.md) into phases that can be built and shipped one at a time. It should be read with the [requirements](requirements.md), which describe the user flow and functionality in detail, and with the [data model](data-model.md) and [architecture](architecture.md) documents.
 
 Status: draft for review. Dates are deliberately absent, since each phase ends when its exit criteria are met.
 
@@ -26,6 +26,7 @@ A short glossary. The [data model](data-model.md) has the full definitions.
 - **Node**: one thing that happens, exists, or is felt at a point in the experience.
 - **Kind**: the type of a node (customer action, touchpoint, backstage action, pain point, and so on).
 - **Lane**: a row that groups nodes by who or what is involved. Lanes belong to blueprint layers (customer, frontstage, backstage, support).
+- **Aspect** and **track**: an aspect is something recorded at every moment (emotion, channel, duration, owner, status). A track is the row that shows it.
 - **Phase** and **moment**: the time axis. Phases are the large stages, and moments are the columns within them.
 - **Flow**: a named, ordered path through nodes. Nodes can belong to many flows.
 - **Link**: a typed relationship between two nodes that is not about sequence (supports, triggers, depends on).
@@ -54,13 +55,15 @@ Exit criteria: a pull request merged to `main` deploys automatically, and the ex
 
 ### Phase 1: Local editor (MVP)
 
-Goal: one person can build a real blueprint in the browser and keep it.
+Goal: one person can quickly assemble an experience flow, track the main aspects of each moment, and keep the result.
 
-- Blueprint grid view: lanes by moments, grouped into phases
-- Create, edit, move, and delete nodes, with keyboard support
-- Lane, phase, and moment management (add, rename, reorder, remove)
-- Flows: create, assign nodes, reorder the path, highlight a flow on the grid
-- Node detail panel: kind, title, description, tags
+- Grid view: lanes and tracks by moments, grouped into phases, with journey and blueprint presets
+- Rapid assembly: type and continue, paste a list, insert, reorder, and group into phases, all by keyboard
+- Create, edit, move, and delete cards (nodes) in place
+- Lane, phase, and moment management (add, rename, reorder, hide, remove)
+- Flows: create, set the active flow, assign nodes, branch a variant, and focus a flow on the grid
+- Tracks for the built-in aspects (emotion, channel, thought or quote, duration, owner, status), with fast entry and a display suited to each type
+- Moment panel showing everything at one moment, and a card detail panel
 - Undo and redo
 - Automatic local persistence (IndexedDB)
 - JSON import and export, with validation errors shown clearly
@@ -69,7 +72,7 @@ Goal: one person can build a real blueprint in the browser and keep it.
 
 Out of scope for this phase: accounts, sync, sharing, graph view, image export. Maps made in this phase live only in the browser, and Phase 2 provides a way to bring them into an account.
 
-Exit criteria: the worked example can be rebuilt from blank using only the interface, survives a reload, and round-trips through export and import unchanged.
+Exit criteria: acceptance scenarios 1 to 5 in the [requirements](requirements.md#acceptance-scenarios) pass, and the worked example survives a reload and round-trips through export and import unchanged.
 
 ### Phase 2: Accounts and cloud storage
 
@@ -97,9 +100,11 @@ Goal: the map carries insight, not only structure.
 - Table view for bulk editing
 - Typed links between nodes, with the blueprint's vertical "supports" relationships drawn on the grid
 - Actors and personas
-- Emotion curve on the journey view
+- Custom aspects, targets, roll-ups, and heat map overlays
+- Tracked values that differ by flow
+- Summary panel and gap checks
 - Evidence attachments (quotes, links, images) on nodes
-- Custom properties and custom node kinds
+- Custom card kinds with their own fields
 - Pain point and opportunity scoring, with a derived opportunity list
 - Filters and overlays (by flow, actor, kind, tag, property)
 - Current state and future state, with a visual diff
@@ -128,7 +133,7 @@ Nested maps and shared node libraries, workshop mode, a plugin system, analytics
 
 ## MVP definition
 
-The MVP is the end of Phase 1. It is useful on its own for a solo practitioner, and it proves the two riskiest ideas: that the node and flow model can express real blueprints, and that a grid editor over that model feels fast enough to replace a whiteboard for this job.
+The MVP is the end of Phase 1. It is useful on its own for a solo practitioner, and it tests the ideas the product depends on: that the node and flow model can express real blueprints, that assembling a flow feels about as fast as typing a list, and that tracking aspects per moment is quick enough that people keep doing it.
 
 ## Measuring progress
 

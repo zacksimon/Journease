@@ -164,6 +164,7 @@ Sign-in and server storage are tested in CI against a mocked adapter or a local 
 | `README.md` | What the project is and where to start | Status or setup changes |
 | `docs/vision.md` | The widest scope | New ideas arrive or direction shifts |
 | `docs/product-plan.md` | Phases and scope | A phase starts or ends, or scope moves |
+| `docs/requirements.md` | User flow and functional requirements | Behavior is added, cut, or reprioritized |
 | `docs/data-model.md` | The document format | Any schema change |
 | `docs/architecture.md` | Technical shape | Structure or key technology changes |
 | `docs/adr/` | Why significant decisions were made | A decision is proposed, accepted, or superseded |

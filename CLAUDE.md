@@ -5,6 +5,7 @@ Journease is a planned journey mapping and service blueprint tool: a static web 
 ## Read first
 
 - `docs/product-plan.md` for scope and the current phase
+- `docs/requirements.md` for intended behavior, with requirement IDs to cite in issues and pull requests
 - `docs/data-model.md` before touching anything related to the map document
 - `docs/architecture.md` for structure and technology choices
 - `docs/sdlc.md` for process

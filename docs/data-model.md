@@ -47,9 +47,13 @@ One map is one JSON file, saved as `<name>.journease.json`.
     "lane_front": { "name": "Staff, visible", "layer": "frontstage", "actorId": "actor_barista" },
     "lane_back": { "name": "Staff, behind the scenes", "layer": "backstage" },
     "lane_systems": { "name": "Systems", "layer": "support" },
-    "lane_pain": { "name": "Pain points", "layer": "insight" }
+    "lane_pain": { "name": "Pain points", "layer": "insight" },
+    "lane_emotion": { "name": "Emotion", "layer": "customer", "type": "track", "aspectId": "aspect_emotion" },
+    "lane_channel": { "name": "Channel", "layer": "evidence", "type": "track", "aspectId": "aspect_channel" },
+    "lane_duration": { "name": "Duration", "layer": "insight", "type": "track", "aspectId": "aspect_duration" }
   },
-  "laneOrder": ["lane_customer", "lane_front", "lane_back", "lane_systems", "lane_pain"],
+  "laneOrder": ["lane_channel", "lane_customer", "lane_emotion", "lane_front", "lane_back",
+                "lane_systems", "lane_pain", "lane_duration"],
 
   "phases": {
     "phase_order": { "name": "Order", "momentIds": ["moment_browse", "moment_pay"] },
@@ -57,11 +61,24 @@ One map is one JSON file, saved as `<name>.journease.json`.
   },
   "phaseOrder": ["phase_order", "phase_collect"],
 
+  "aspects": {
+    "aspect_emotion": { "name": "Emotion", "type": "score", "min": -2, "max": 2 },
+    "aspect_channel": { "name": "Channel", "type": "choice",
+      "options": ["app", "in-person", "email", "phone"] },
+    "aspect_duration": { "name": "Duration", "type": "duration" }
+  },
+
   "moments": {
-    "moment_browse": { "name": "Choose a drink" },
-    "moment_pay": { "name": "Pay" },
-    "moment_arrive": { "name": "Arrive" },
-    "moment_pickup": { "name": "Pick up" }
+    "moment_browse": { "name": "Choose a drink",
+      "values": { "aspect_emotion": 1, "aspect_channel": "app", "aspect_duration": "PT2M" } },
+    "moment_pay": { "name": "Pay",
+      "values": { "aspect_emotion": 0, "aspect_channel": "app", "aspect_duration": "PT30S" } },
+    "moment_arrive": { "name": "Arrive",
+      "values": {
+        "aspect_emotion": { "value": -1, "note": "No sign of whether the order is ready" },
+        "aspect_channel": "in-person", "aspect_duration": "PT4M" } },
+    "moment_pickup": { "name": "Pick up",
+      "values": { "aspect_emotion": 2, "aspect_channel": "in-person" } }
   },
 
   "nodes": {
@@ -152,11 +169,29 @@ A row. `layer` places the lane in the blueprint structure:
 | `insight` | Pain points, opportunities, metrics |
 | `custom` | Anything else |
 
+A lane has a `type`. The default, `cards`, holds nodes. A `track` lane shows one aspect, named by `aspectId`, as one value per moment, and holds no nodes.
+
 The classic blueprint lines are derived rather than stored. The line of interaction sits between `customer` and `frontstage`, the line of visibility between `frontstage` and `backstage`, and the line of internal interaction between `backstage` and `support`. A plain journey map is a document that only uses `customer` and `insight` lanes.
 
 ### Phase and moment
 
 The time axis has two levels. `phaseOrder` orders the phases, and each phase holds an ordered `momentIds` array. A moment is one column of the grid. Inserting a step in the experience means inserting one ID into one array, and no node needs to change.
+
+### Aspect and tracked values
+
+An aspect is something recorded at every moment: emotion, channel, duration, owner, status. The [requirements](requirements.md#e-tracking-aspects-of-each-moment) describe the behavior and the suggested catalog.
+
+- `aspects` defines each one: a name, a `type` (`score`, `choice`, `duration`, `number`, `status`, `person`, `flag`, `text`), and type-specific settings such as a range, options, a unit, or a target.
+- Each moment stores its readings in `values`, keyed by aspect ID. A reading is either the bare value or an object with `value` and `note`.
+- Durations use ISO 8601 form (`PT4M`, `P2D`), so they can be summed.
+- A missing key means "not tracked yet", which views show as an empty cell.
+- A `track` lane is what places an aspect on the grid. Removing the lane hides the aspect without discarding its values.
+
+Reading the emotion at a moment is one lookup (`moments[id].values[aspectId]`), and filling a track from a script is a loop over `phases` and `momentIds`.
+
+The same type definitions are used for typed fields on node kinds (`kinds[id].properties`), so a pain point's severity and a moment's emotion score validate and render alike.
+
+Values that differ by flow at the same moment are a planned extension: a `flowValues` object on the moment, keyed by flow ID and then aspect ID, which overrides `values` when that flow is in focus.
 
 ### Flow
 
@@ -186,7 +221,9 @@ A saved presentation of the map: its type (`grid`, `flow`, `graph`, `table`), fi
 
 Validation has two layers: the JSON Schema checks shape, and integrity checks in the `core` package check references.
 
-- Every ID referenced (`laneId`, `momentId`, `kind`, `actorId`, IDs in `path`, `from`, `to`, order arrays) must exist.
+- Every ID referenced (`laneId`, `momentId`, `kind`, `actorId`, `aspectId`, keys of `values`, IDs in `path`, `from`, `to`, order arrays) must exist.
+- Every tracked value matches its aspect's type and settings (range, options).
+- Nodes are placed only in `cards` lanes.
 - Every lane appears in `laneOrder` exactly once, every phase in `phaseOrder` exactly once, and every moment in exactly one phase.
 - Removing an entity cleans up references to it. Removing a node removes it from flow paths and removes its links. Removing a lane or moment unplaces its nodes rather than deleting them.
 - Unknown fields are preserved on read and write, so a newer file opened in an older app does not silently lose data.
@@ -197,7 +234,7 @@ IDs are short, random, URL-safe strings with a type prefix (`node_`, `flow_`, `l
 
 ## Operations and patches
 
-All changes go through a small set of named operations in the `core` package, for example `addNode`, `updateNode`, `placeNode`, `removeNode`, `addFlow`, `assignNodeToFlow`, `reorderFlowPath`, `addLink`, `insertMoment`.
+All changes go through a small set of named operations in the `core` package, for example `addNode`, `updateNode`, `placeNode`, `removeNode`, `addFlow`, `assignNodeToFlow`, `reorderFlowPath`, `addLink`, `insertMoment`, `setValue`. Some are compound: `appendStep` inserts a moment, adds a customer action in it, and adds that node to a flow as one undoable change, which is what makes rapid assembly a single keystroke.
 
 Each operation takes the current document and returns the next document, together with a forward patch and an inverse patch in JSON Patch form (RFC 6902). This single mechanism provides:
 
@@ -222,4 +259,5 @@ Editing the JSON by hand remains supported. Imported files are validated, and pr
 - Whether `body` should be plain text, Markdown, or a structured rich-text format.
 - Whether sub-maps (a node that opens another map) are references to other files or nested documents.
 - Whether a workspace-level file should hold actors and kinds shared across maps, and how a map stays self-describing if so.
+- Whether tracked values belong on moments, as drafted here, or on small nodes in the track lane. Moments are simpler to read and script. Nodes would let a reading belong to a flow without a separate `flowValues` structure.
 - Whether flow paths need per-step annotations (for example a condition on a branch), which would turn `path` from an array of IDs into an array of small objects.

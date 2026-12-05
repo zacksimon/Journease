@@ -52,6 +52,7 @@ The capability areas below are grouped by theme rather than priority.
 - A kind registry with defaults (customer action, touchpoint, frontstage action, backstage action, support process, system, physical evidence, pain point, opportunity, emotion, metric, decision, note) that teams can extend
 - Lanes (rows) grouped into blueprint layers, with the lines of interaction, visibility, and internal interaction derived from the layers
 - Phases and moments (the time axis)
+- Tracked aspects: typed values recorded at every moment (emotion, channel, duration, owner, status, metrics) and shown as tracks
 - Flows as ordered paths over nodes, with variants (happy path, failure path, channel-specific path) that share nodes
 - Typed links between nodes (supports, triggers, depends on, causes, addresses)
 - Actors and personas, with flows and lanes attributable to an actor

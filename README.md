@@ -14,6 +14,7 @@ Journey maps and blueprints are usually drawings. They go stale, they cannot be 
 
 - **Nodes.** One thing that happens, exists, or is felt at a point in the experience: a customer action, a touchpoint, a backstage task, a system, a pain point.
 - **Flows.** Named, ordered paths through nodes. A node can belong to many flows, so shared moments are modeled once and branches become visible.
+- **Tracked aspects.** For every moment, record things like emotion, channel, duration, owner, and status, and see each as a track across the whole flow.
 - **An open JSON core.** Each map is a single `.journease.json` file with a published, versioned schema.
 - **Google sign-in and cloud storage.** The first version is a local editor. After that, Google sign-in becomes required and maps are stored on a server, likely Firebase. The details are still to be decided.
 - **Static hosting.** The app itself is served from GitHub Pages.
@@ -40,6 +41,7 @@ A small taste of the format:
 | --- | --- |
 | [Vision](docs/vision.md) | The widest view of what the product could become |
 | [Product plan](docs/product-plan.md) | Scope, phased roadmap, MVP, risks, and open decisions |
+| [Requirements](docs/requirements.md) | The user flow and functionality: rapid flow assembly, tracking aspects of each moment, views, sharing |
 | [Data model](docs/data-model.md) | The JSON document: entities, rules, operations, versioning |
 | [Architecture](docs/architecture.md) | Technical shape, hosting, authentication, storage |
 | [SDLC and repository management](docs/sdlc.md) | Branching, pull requests, CI and delivery, releases, testing |
@@ -52,7 +54,7 @@ A small taste of the format:
 | Phase | Outcome |
 | --- | --- |
 | 0. Foundations | Repository builds, tests, and deploys. Schema v1 defined in code. |
-| 1. Local editor (MVP) | Build a real blueprint in the browser, with flows, undo, local saving, and JSON import and export |
+| 1. Local editor (MVP) | Quickly assemble flows and track aspects of each moment in the browser, with undo, local saving, and JSON import and export |
 | 2. Accounts and cloud storage | Required Google sign-in, maps stored on a server (likely Firebase), sharing, image and PDF export |
 | 3. Depth | Graph and table views, links, personas, evidence, opportunities, current and future state |
 | 4. Collaboration and ecosystem | Comments, history, real-time editing, integrations, CLI, AI assistance |
