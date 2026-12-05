@@ -124,7 +124,6 @@ A wide grid does not fit a phone, so the same map is shown in two layouts. They 
 | MOB-12 | **Adaptive, not separate.** Layout follows the available width, so tablets, split screens, and rotated phones get an appropriate layout without a separate app | Must | 1 |
 | MOB-13 | **Paste and share.** Pasting a list of steps works from the mobile clipboard, and exports go through the device's share sheet | Should | 2 |
 | MOB-14 | **Installable and tolerant of poor connections.** The app can be added to the home screen, opens quickly, and keeps working with no connection, syncing when it returns. Field capture cannot depend on signal. | Must | 2 |
-| MOB-15 | Moved to the capture requirements below (CAP-6 and CAP-7) | | |
 
 ### Capture in the field
 
