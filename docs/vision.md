@@ -40,7 +40,7 @@ Journease treats a service experience as **structured data first and a picture s
 4. **Many views, one model.** A new visualization should not require new data, and new data should show up in every view that can express it.
 5. **Structure without rigidity.** Sensible defaults for journey maps and blueprints, with node kinds, lanes, and properties that teams can adapt.
 6. **Evidence over opinion.** Make it easy to attach the research, metrics, and artifacts that justify what the map claims.
-7. **Mobile first.** Features are designed for a phone and touch before they are extended for larger screens, so mapping can happen wherever the experience does.
+7. **Mobile first, with a job for each screen.** Features are designed for a phone and touch before they are extended for larger screens. The phone is for capturing a journey where it happens, and larger screens are for shaping, review, and presentation.
 8. **Accessible.** A map should be navigable and editable by touch alone or keyboard alone, and readable by assistive technology.
 
 ## The widest scope

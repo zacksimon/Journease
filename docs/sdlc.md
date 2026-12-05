@@ -180,6 +180,7 @@ Sign-in and server storage are tested in CI against a mocked adapter or a local 
 - Once data is stored on a server: access rules deny by default, are reviewed like code, and are tested in CI
 - Backend changes (rules, indexes, configuration) are kept in the repository and deployed through a workflow, not edited by hand in a console
 - Content security policy set in the page, since Pages cannot send custom headers
+- Captured photos and recordings can contain personal data about other people: they follow the same access rules as their map, and deletion removes the stored file
 - Treat imported files as untrusted input: validate before use, and sanitize any rich text before rendering
 - A `SECURITY.md` with a private reporting route is added before the first public release
 - A privacy policy, and a documented way for users to export and delete their data, are published before sign-in is opened to the public

@@ -16,6 +16,7 @@ Journease is a browser-based tool for building user journey maps and service blu
 | Google auth, required in the future | Phase 1 can ship without accounts. From Phase 2 the app is designed around a signed-in user. |
 | Server-side storage, likely Firebase | The choice and its details are deferred to the start of Phase 2. Until then, persistence stays behind an adapter so the choice remains open. |
 | JSON at the core | The schema and the operations on it are designed and tested before the interface. |
+| Phone for capture, larger screens for review and presentation | The phone experience is optimized for recording a journey in the field, quickly and with little attention. Shaping, analysis, and presentation are optimized for larger screens. |
 | Mobile first | The primary layout is a step-by-step view that fits a phone, and the wide grid is a second layout over the same map. Interactions cannot rely on hover, right-click, or a physical keyboard. |
 | Small team | Each phase must leave something usable. Prefer libraries over custom infrastructure. |
 
@@ -66,6 +67,7 @@ Goal: one person can quickly assemble an experience flow, track the main aspects
 - Tracks for the built-in aspects (emotion, channel, thought or quote, duration, owner, status), with fast entry and a display suited to each type
 - Moment panel showing everything at one moment, and a card detail panel
 - Mobile-first layout: a step list and moment page for small screens, and the grid for larger ones, both fully usable by touch
+- Capture mode on phones: record steps as they happen, with automatic timing, quick notes, and one-tap marks, then sort the raw captures on a larger screen
 - Undo and redo
 - Automatic local persistence (IndexedDB)
 - JSON import and export, with validation errors shown clearly
@@ -74,7 +76,7 @@ Goal: one person can quickly assemble an experience flow, track the main aspects
 
 Out of scope for this phase: accounts, sync, sharing, graph view, image export. Maps made in this phase live only in the browser, and Phase 2 provides a way to bring them into an account.
 
-Exit criteria: acceptance scenarios 1 to 5 and 7 in the [requirements](requirements.md#acceptance-scenarios) pass, and the worked example survives a reload and round-trips through export and import unchanged.
+Exit criteria: acceptance scenarios 1 to 5, 7, and 8 in the [requirements](requirements.md#acceptance-scenarios) pass, and the worked example survives a reload and round-trips through export and import unchanged.
 
 ### Phase 2: Accounts and cloud storage
 
@@ -88,7 +90,9 @@ This phase starts with a decision record that settles the backend. The working a
 - Import of local maps from Phase 1 into the account
 - Handling for edits made on two devices, at minimum detecting the conflict and letting the user choose
 - Export to PNG, SVG, and PDF
-- Read-only presentation mode for a flow
+- Photo and voice note capture on phones, stored with the map
+- Offline use with sync when the connection returns, and installation to the home screen
+- Presentation mode for a flow, designed for larger screens
 - Share a map with another Google account, with view or edit access
 - Privacy policy and terms pages, and a way for a user to export and delete their data
 
@@ -105,7 +109,7 @@ Goal: the map carries insight, not only structure.
 - Custom aspects, targets, roll-ups, and heat map overlays
 - Tracked values that differ by flow
 - Summary panel and gap checks
-- Evidence attachments (quotes, links, images) on nodes
+- Evidence on cards: quotes, links, and files, alongside the photos and voice notes captured in Phase 2
 - Custom card kinds with their own fields
 - Pain point and opportunity scoring, with a derived opportunity list
 - Filters and overlays (by flow, actor, kind, tag, property)
@@ -156,6 +160,8 @@ Usage analytics can be considered after Phase 2, and only with a privacy-respect
 | Risk | Mitigation |
 | --- | --- |
 | The model is too rigid or too loose for real maps | Rebuild real blueprints as fixtures during Phase 0, before interface work |
+| Photos and recordings are large, personal, and may include other people | Store media outside the map document, apply the same access rules, compress on the device, set size limits, and make deletion real |
+| Field capture happens with poor or no connection | Local-first saving for captures, with offline sync treated as a Phase 2 requirement and not an enhancement |
 | A dense grid is hard to use on a small screen | Make the step list and moment page the primary phone layout, design them first, and test on real phones from the first prototype |
 | Maintaining two layouts doubles interface work | Both layouts share the same components for cards, values, and editors, and differ only in arrangement |
 | Grid editing performance on large maps | Set a size budget (for example 500 nodes) and test against it from Phase 1 |

@@ -146,7 +146,7 @@ The atomic unit. Required fields are `kind` and `title`.
 | `momentId` | The column the node belongs to |
 | `props` | Custom properties, validated against the kind's `properties` definition when one exists |
 | `tags` | Free-form labels |
-| `evidence` | List of attachments: quotes, links, files (Phase 3) |
+| `evidence` | List of attachments: quotes, links, files, and references to captured media |
 | `ownerId` | Accountable actor or team (Phase 3) |
 
 A node's place in time and in the blueprint layers (`momentId`, `laneId`) is part of its meaning, so it is stored on the node. Several nodes may share the same lane and moment, and they stack within that cell. A node may omit both, in which case it is "unplaced" and appears in a holding tray on the grid and normally in the graph and table views.
@@ -192,6 +192,18 @@ Reading the emotion at a moment is one lookup (`moments[id].values[aspectId]`), 
 The same type definitions are used for typed fields on node kinds (`kinds[id].properties`), so a pain point's severity and a moment's emotion score validate and render alike.
 
 Values that differ by flow at the same moment are a planned extension: a `flowValues` object on the moment, keyed by flow ID and then aspect ID, which overrides `values` when that flow is in focus.
+
+### Captures
+
+Capture mode on a phone records raw material quickly, and it is refined later. To support that:
+
+- A moment can carry `capturedAt`, the time the step started during capture. Durations can be derived from consecutive times.
+- A moment can carry `captures`, a list of raw items: `{ "id", "type": "note" | "mark" | "photo" | "audio", "at", "text"?, "mark"?, "mediaId"? }`.
+- A map-level `inbox` holds captures that have not been placed on a moment.
+- A moment or value can carry `reviewed: false` until someone has tidied it.
+- Sorting a capture turns it into a node (a pain point, a quote, a piece of evidence) or discards it.
+
+Photos and audio are not embedded in the JSON. The document stores a `mediaId` and small metadata (type, size, dimensions or length), and the file itself lives in the storage backend under the same access rules as the map. An exported map can be a plain `.journease.json` without media, or an archive that bundles the media files.
 
 ### Flow
 
@@ -257,6 +269,7 @@ Editing the JSON by hand remains supported. Imported files are validated, and pr
 ## Open questions
 
 - Whether `body` should be plain text, Markdown, or a structured rich-text format.
+- Whether raw captures stay on the moment after they are sorted, as a record of the original observation, or are replaced by the cards made from them.
 - Whether sub-maps (a node that opens another map) are references to other files or nested documents.
 - Whether a workspace-level file should hold actors and kinds shared across maps, and how a map stays self-describing if so.
 - Whether tracked values belong on moments, as drafted here, or on small nodes in the track lane. Moments are simpler to read and script. Nodes would let a reading belong to a flow without a separate `flowValues` structure.

@@ -141,7 +141,8 @@ Image and PDF export render the same view components to SVG, so exports match wh
 - **Mobile first.** The interface is designed at 360 pixels wide first. Layout adapts to available width, nothing depends on hover, and touch targets are at least 44 points. Views share components for cards, values, and editors, so the step layout and the grid stay consistent.
 - **Performance.** Budget: smooth editing on a map of 500 nodes on a mid-range phone and a mid-range laptop, and a small initial download so the app opens quickly on a mobile connection. Measured from Phase 1 with a generated large fixture and a bundle size budget.
 - **Accessibility.** Target WCAG 2.2 AA. The grid follows established keyboard patterns for grids, the step list and table views provide non-spatial ways to read and edit a map, and every drag interaction has a non-drag alternative.
-- **Installable.** A web app manifest and service worker (Phase 2) let the app be added to a home screen and tolerate a dropped connection.
+- **Offline and installable.** Field capture on a phone cannot depend on signal. Captures are written to local storage first and synced when a connection is available. A web app manifest and service worker (Phase 2) let the app be added to a home screen and opened offline.
+- **Media.** Photos and voice notes (Phase 2) are captured through the browser's camera and microphone access, compressed on the device, queued locally, and uploaded to file storage on the backend. The map document refers to them by ID. Browser support for these capabilities on iOS and Android should be confirmed with a spike before Phase 2.
 - **Privacy.** No analytics by default. Third-party requests are limited to sign-in and the storage backend, and what is collected is documented before Phase 2 ships.
 - **Resilience.** Validation on every load, a backup copy before any migration, and no loss of in-progress edits when a save fails.
 

@@ -27,6 +27,8 @@ Record the direction now and defer the detailed design to a follow-up record at 
 - **Access rules.** How rules express ownership and sharing, and how they are tested.
 - **Offline and conflicts.** Whether the app keeps a local cache and works offline, and what happens when two sessions edit the same map.
 - **Phase 1 data.** How local maps are brought into an account.
+- **Media.** Where captured photos and voice notes are stored, how access rules cover them, size limits, and how deletion works.
+- **Offline sync.** Field capture requires working offline, so the offline question above is a requirement to meet and not an option to weigh.
 - **When sign-in becomes required.** At the start of Phase 2 for all use, or with a read-only demo that needs no account.
 - **Cost and limits.** Free tier limits, budget alerts, and abuse protection.
 - **Privacy.** What is collected at sign-in, data location, retention, export, and account deletion.

@@ -13,6 +13,8 @@ Everything else in this document supports one of these two.
 
 Both outcomes have to hold on a phone. Journease is designed **mobile first**: each feature is designed for a small touch screen before it is extended for larger screens, so the phone experience is a full one and not a cut-down viewer.
 
+The two form factors have different jobs. **The phone is for capture**: getting a journey down while observing it, walking through it, or talking to someone about it. **Larger screens are for shaping, review, and presentation**: seeing the whole experience, restructuring it, comparing flows, and showing it to others. Everything remains possible on both, and each is optimized for its job.
+
 ## What we borrow from existing practice
 
 Journey maps and service blueprints have settled conventions. Journease should feel familiar to people who know them, and it should guide people who do not.
@@ -70,13 +72,13 @@ This is the journey of a person using Journease, from arrival to an up-to-date m
 | 1. Arrive | Opens the app | Shows the library. From Phase 2, asks for Google sign-in first, with a sample map visible beforehand. |
 | 2. Start | Chooses "New map" and a starting point: journey map, service blueprint, or blank | Creates the map with matching lanes and a default set of tracked aspects |
 | 3. Frame | Names the map, and optionally adds the actor, scenario, and goal | Shows these in the map header. All are skippable and editable later. |
-| 4. Assemble | Types the steps of the experience one after another | Creates a moment and a customer action for each, in order, in the active flow |
+| 4. Assemble | Types the steps of the experience one after another, or captures them live on a phone as they happen | Creates a moment and a customer action for each, in order, in the active flow. In capture mode, also records timing, notes, and marks. |
 | 5. Shape | Groups moments into phases, reorders, inserts, and removes steps | Keeps flows and tracked values attached to their moments as things move |
 | 6. Layer | Adds what happens around each step: frontstage, backstage, systems, evidence | Places cards in the right lane and moment, and draws the blueprint lines |
 | 7. Track | Fills in aspects for each moment: emotion, channel, duration, owner, status | Draws each aspect as a track across the map |
 | 8. Branch | Adds a variant flow that shares some steps and differs in others | Shows where flows overlap and where they split |
 | 9. Annotate | Adds pain points, opportunities, and questions | Places them at their moments and counts them |
-| 10. Review | Switches focus between flows, turns tracks on and off, reads the summary | Highlights lows, gaps, and hotspots |
+| 10. Review | On a larger screen, sorts raw captures, switches focus between flows, turns tracks on and off, reads the summary | Highlights lows, gaps, and hotspots |
 | 11. Share | Presents a flow, exports an image or file, or (Phase 2) shares the map | Produces output that matches the screen |
 | 12. Maintain | Returns to update statuses, values, and steps as the service changes | Shows what changed since last time (later phase) |
 
@@ -117,12 +119,35 @@ A wide grid does not fit a phone, so the same map is shown in two layouts. They 
 | MOB-7 | **No hover.** Nothing depends on hovering. Every action is reachable by tap, through visible controls or a per-item menu. | Must | 1 |
 | MOB-8 | **Touch targets** are at least 44 by 44 points, with primary actions in the lower half of the screen | Must | 1 |
 | MOB-9 | **Flow switcher.** The active flow is shown in the header and changed from a sheet that lists all flows | Must | 1 |
-| MOB-10 | **Overview on a phone.** A zoomed-out, pannable view of the whole map is available, with pinch to zoom, and tapping a moment opens its page | Should | 1 |
+| MOB-10 | **Overview on a phone.** A zoomed-out, pannable view of the whole map is available, with pinch to zoom, and tapping a moment opens its page. It is for orientation, and detailed review is designed for larger screens. | Could | 1 |
 | MOB-11 | **Tracks as strips.** On small screens a track can be viewed on its own as a horizontal strip across all moments (the emotion line, the channel sequence), which scrolls sideways | Should | 1 |
 | MOB-12 | **Adaptive, not separate.** Layout follows the available width, so tablets, split screens, and rotated phones get an appropriate layout without a separate app | Must | 1 |
 | MOB-13 | **Paste and share.** Pasting a list of steps works from the mobile clipboard, and exports go through the device's share sheet | Should | 2 |
-| MOB-14 | **Installable and tolerant of poor connections.** The app can be added to the home screen, opens quickly, and does not lose edits when the connection drops | Should | 2 |
-| MOB-15 | **Capture on the go.** A photo or voice note can be attached to a moment as evidence, for use during field observation | Could | 3 |
+| MOB-14 | **Installable and tolerant of poor connections.** The app can be added to the home screen, opens quickly, and keeps working with no connection, syncing when it returns. Field capture cannot depend on signal. | Must | 2 |
+| MOB-15 | Moved to the capture requirements below (CAP-6 and CAP-7) | | |
+
+### Capture in the field
+
+Capture is the main job of the phone. The situation: the user is observing a service, walking through it themselves, or interviewing someone, with one hand and partial attention. The requirements favor speed and forgiveness over structure, and they leave tidying up for later on a larger screen.
+
+| ID | Requirement | Priority | Phase |
+| --- | --- | --- | --- |
+| CAP-1 | **Capture mode.** A focused mode for recording a journey as it happens: the current step fills the screen, with one large action to move to the next step | Must | 1 |
+| CAP-2 | **One-handed, low attention.** In capture mode, the primary actions (next step, add note, set emotion) are reachable with a thumb and usable at a glance | Must | 1 |
+| CAP-3 | **Timing for free.** Capture mode records when each step starts. Duration and wait values are filled in from those times, and the user can correct them later. | Should | 1 |
+| CAP-4 | **Quick notes.** A note can be added to the current step in one tap and typed or dictated with the device keyboard. Notes are kept as raw captures on the moment until sorted. | Must | 1 |
+| CAP-5 | **Quick marks.** One-tap marks on the current step for the most common observations: emotion, pain point, quote, question, moment of truth | Must | 1 |
+| CAP-6 | **Photos.** A photo can be taken or chosen and attached to the current step, for evidence such as signage, screens, forms, and queues | Must | 2 |
+| CAP-7 | **Voice notes.** A voice recording can be attached to the current step | Should | 2 |
+| CAP-8 | **Name it later.** A step can be created without a title (it gets a time-based placeholder), so the user never has to stop to think of a name | Must | 1 |
+| CAP-9 | **Go back without losing place.** The user can jump to an earlier step to add something and return to the current one | Should | 1 |
+| CAP-10 | **Unplaced captures.** A note or photo can be captured without choosing a step. It goes to an inbox for the map and can be placed later. | Should | 2 |
+| CAP-11 | **Sort on a larger screen.** Raw captures appear on each moment and in the inbox, where they can be turned into cards (pain point, quote, evidence), moved, or discarded | Must | 1 |
+| CAP-12 | **Captured versus refined.** Moments and values that came from capture and have not been reviewed are marked, so the user can see what still needs tidying | Should | 1 |
+| CAP-13 | **Transcription.** Voice notes are transcribed, and the text is searchable and can be turned into cards | Could | 4 |
+| CAP-14 | **Privacy prompt.** Before the first photo or recording, the app reminds the user that they are responsible for consent, and media can be deleted permanently | Must | 2 |
+
+Photos and voice notes are placed in Phase 2 because they need file storage on the backend. Phase 1 capture covers steps, timing, notes, and marks.
 
 ### B. Rapid flow assembly
 
@@ -259,7 +284,7 @@ Pain points, opportunities, and open questions are cards, not tracks, because a 
 | --- | --- | --- | --- |
 | OUT-1 | Export and import the map as a `.journease.json` file | Must | 1 |
 | OUT-2 | Export the current view as PNG, SVG, and PDF, matching what is on screen, with the map title and a legend | Must | 2 |
-| OUT-3 | **Presentation mode.** Step through the focused flow one moment at a time, showing that moment's cards and tracked values | Should | 2 |
+| OUT-3 | **Presentation mode.** Step through the focused flow one moment at a time, showing that moment's cards, tracked values, and attached photos. Designed for laptops, external displays, and screen sharing. | Should | 2 |
 | OUT-4 | Share a map with another Google account, with view or edit access | Must | 2 |
 | OUT-5 | Export moments and tracked values as CSV, and the map as a Markdown outline | Should | 3 |
 | OUT-6 | A read-only link or embed for stakeholders | Could | 4 |
@@ -321,6 +346,9 @@ The user turns on the emotion overlay and opens the summary. The two lowest mome
 **7. Mapping on a phone (Phase 1)**
 On a phone, the user creates a new journey map and adds eight steps from the bottom field, pressing the keyboard's Next key after each. They open the third step, set its emotion by tapping a face and its channel by tapping a chip, and swipe to the fourth step to do the same. They long-press the last step and drag it to second place. They open the overview, pinch out to see the whole flow with its emotion line, and tap a moment to return to its page. No step required a hover, a right-click, or a physical keyboard.
 
+**8. Capturing a visit (Phase 1)**
+Standing in a shop with a phone, the user starts capture mode on a new map and taps "next step" as each thing happens, without naming any step. At the third step they tap the pain point mark and dictate a short note. At the fifth they set the emotion to low. Afterward, on a laptop, the map shows seven steps with durations taken from the capture times, the note and marks on their moments, and all seven flagged as not yet reviewed. The user names the steps, turns the note into a pain point card, and groups the steps into phases.
+
 ## Out of scope for these requirements
 
 - Native iOS and Android apps. The mobile experience is the web app.
@@ -337,4 +365,4 @@ On a phone, the user creates a new journey map and adds eight steps from the bot
 3. **How much of the blueprint structure should be visible at the start?** The proposal starts simple (customer actions and a few tracks) and reveals layers on demand. The alternative is to show the full blueprint skeleton from the first screen.
 4. **Is "status" a core idea?** Tracking how well each moment works today turns the map into something closer to a living service health view. It could be central to the product or a minor option.
 5. **Should measured values change over time?** Keeping a history of a metric per moment (TRK-15) is a significant step toward a monitoring tool, and it is placed late for that reason.
-6. **Which mobile situations matter most?** The proposal treats the phone as a full editing surface built around the step list. If the main mobile use is capturing a journey in the field, photo and voice capture (MOB-15) should move earlier. If it is reviewing and presenting, the overview and presentation mode deserve more attention.
+6. **What does a capture session usually look like for you?** The proposal assumes live capture of a journey as it happens (observation, a walkthrough, an interview). If capture is more often after the fact, from memory or notes, then capture mode matters less and fast list entry (MOB-3) matters more.
