@@ -196,7 +196,7 @@ Sign-in and server storage are tested in CI against a mocked adapter or a local 
 
 Repository settings that have to be made by the owner in GitHub or Google Cloud.
 
-- [ ] Choose a license and add `LICENSE`
+- [ ] Add the MIT `LICENSE` file (MIT chosen on 2026-12-12)
 - [ ] Enable GitHub Pages with "GitHub Actions" as the source
 - [ ] Add a ruleset protecting `main` as described above
 - [ ] Set merge options: allow squash merging only, delete branches on merge
@@ -219,5 +219,5 @@ Before Phase 2:
 - [ ] Write the backend decision record (ADR 0003 follow-up)
 - [ ] Create the backend project (likely Firebase), enable Google sign-in, and authorize the Pages domain and localhost
 - [ ] Set up a separate backend project or emulator for development and tests, plus budget alerts
-- [ ] Decide on a custom domain
+- [ ] Set up a custom domain before Google sign-in ships, and authorize it with the backend
 - [ ] Publish privacy policy and terms pages

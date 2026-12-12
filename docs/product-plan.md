@@ -84,6 +84,7 @@ Goal: every user has an account, and maps follow them across devices and can be 
 
 This phase starts with a decision record that settles the backend. The working assumption is Firebase (Authentication plus a database), described in [ADR 0003](adr/0003-google-sign-in-and-server-storage.md).
 
+- A custom domain in place before sign-in ships
 - Google sign-in, required to use the app
 - Maps stored on the server, tied to the signed-in user
 - Access rules enforced by the server: private by default, with sharing by invitation
@@ -172,12 +173,29 @@ Usage analytics can be considered after Phase 2, and only with a privacy-respect
 | Sign-in setup details (consent screen, authorized domains, browser privacy changes) shift over time | Re-verify against current Google and Firebase documentation when Phase 2 starts |
 | Scope creep from a wide vision | Each phase has exit criteria, and new ideas go to the vision document first |
 
-## Open decisions
+## Decisions
 
-These need an owner's call. Each has a recommendation so work is not blocked.
+The owner settled the open decisions on 2026-12-12. They can be revisited, and a change should be recorded here and in the documents it affects.
 
-1. **License.** The repository is public and has no license. Recommendation: choose before accepting outside contributions (MIT or Apache-2.0 for permissive, AGPL-3.0 if hosted forks should stay open).
-2. **Backend for accounts and storage.** Direction: required Google sign-in with server-side storage, likely Firebase. The specifics (which database, how maps are laid out in it, sharing model, offline behavior, cost limits) are deferred to the start of Phase 2. See [ADR 0003](adr/0003-google-sign-in-and-server-storage.md) for the questions to settle.
-3. **Custom domain.** Recommendation: start on the default `github.io` address and move to a custom domain before promoting the product, for the reasons in [architecture](architecture.md#hosting).
-4. **Naming of the time axis.** "Phase" and "moment" are working names. Alternatives are "stage" and "step".
-5. **Interface framework and canvas library.** Recommendation in [architecture](architecture.md#technology-choices), to be confirmed with a short spike in Phase 0.
+Before the first build:
+
+1. **License.** MIT. The `LICENSE` file is added before outside contributions are accepted (see the [SDLC setup checklist](sdlc.md#phase-0-setup-checklist)).
+2. **Interface stack.** TypeScript, React, and Vite, as recommended in [architecture](architecture.md#technology-choices), confirmed with a short spike in Phase 0.
+3. **Naming of the time axis.** "Phase" and "moment" are kept.
+4. **First tracked aspects.** Emotion, channel or touchpoint, customer thought or quote, duration, owner, and status, as in the [requirements catalog](requirements.md#suggested-catalog-of-built-in-aspects).
+5. **Capture style.** Capture is mainly live, as the journey happens. Fast list entry (MOB-3) stays in Phase 1 for capture after the fact.
+6. **Where tracked values live.** One value per moment in Phase 1. Values that differ by flow (TRK-8) come in Phase 3.
+7. **Media in the first release.** Phase 1 captures text only. Photos and voice notes come in Phase 2, with file storage on the backend.
+8. **Status.** Status is an optional aspect, not the center of the product.
+9. **Blueprint structure at the start.** A new map starts simple, with customer actions and a few tracks, and blueprint layers are revealed as needed.
+
+For Phase 2:
+
+10. **When sign-in becomes required.** At the start of Phase 2, not in the first release. Phase 1 stays a local editor with no sign-in.
+11. **Backend details.** Firebase remains the direction. The database, data layout, sharing model, and offline behavior are settled in the follow-up to [ADR 0003](adr/0003-google-sign-in-and-server-storage.md) when Phase 2 starts.
+12. **Custom domain.** Journease moves to a custom domain before Google sign-in ships, because on the default `github.io` address the sign-in origin and browser storage are shared with every other Pages site on the account (see [architecture](architecture.md#hosting)).
+
+Still open:
+
+- Whether measured values keep a history over time (TRK-15, [requirements](requirements.md#decisions-on-the-questions-for-discussion)), which is placed late on purpose.
+- The open questions in the [data model](data-model.md#open-questions), to settle during Phase 0.

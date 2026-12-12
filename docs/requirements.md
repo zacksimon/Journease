@@ -357,11 +357,13 @@ Standing in a shop with a phone, the user starts capture mode on a new map and t
 - Storing research material itself (transcripts, recordings)
 - Live data feeds into metrics (a later integration topic)
 
-## Questions for discussion
+## Decisions on the questions for discussion
 
-1. **Which aspects matter most to you?** The catalog proposes emotion, channel, thought or quote, duration, owner, and status as the first set. If there are specific things you want to track at each moment, they should lead this list.
-2. **Is tracking per moment, or per step within a flow?** The proposal is per moment by default, with per-flow values added in Phase 3 for maps where paths feel different at the same point. If your maps usually have several flows that differ a lot, this should come earlier.
-3. **How much of the blueprint structure should be visible at the start?** The proposal starts simple (customer actions and a few tracks) and reveals layers on demand. The alternative is to show the full blueprint skeleton from the first screen.
-4. **Is "status" a core idea?** Tracking how well each moment works today turns the map into something closer to a living service health view. It could be central to the product or a minor option.
-5. **Should measured values change over time?** Keeping a history of a metric per moment (TRK-15) is a significant step toward a monitoring tool, and it is placed late for that reason.
-6. **What does a capture session usually look like for you?** The proposal assumes live capture of a journey as it happens (observation, a walkthrough, an interview). If capture is more often after the fact, from memory or notes, then capture mode matters less and fast list entry (MOB-3) matters more.
+These questions were settled on 2026-12-12. The [product plan](product-plan.md#decisions) lists every decision in one place.
+
+1. **Which aspects matter most?** The first set is emotion, channel or touchpoint, customer thought or quote, duration, owner, and status, as proposed in the catalog.
+2. **Is tracking per moment, or per step within a flow?** Per moment in Phase 1. Per-flow values (TRK-8) stay in Phase 3.
+3. **How much of the blueprint structure should be visible at the start?** Start simple, with customer actions and a few tracks, and reveal layers as needed. This suits capture on a phone.
+4. **Is "status" a core idea?** No. Status is an optional aspect, not the center of the product.
+5. **Should measured values change over time?** Still open. History per moment (TRK-15) stays late, in Phase 4.
+6. **What does a capture session usually look like?** Mainly live capture, as the journey happens. Fast list entry (MOB-3) stays in Phase 1 for capture after the fact.

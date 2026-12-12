@@ -272,5 +272,5 @@ Editing the JSON by hand remains supported. Imported files are validated, and pr
 - Whether raw captures stay on the moment after they are sorted, as a record of the original observation, or are replaced by the cards made from them.
 - Whether sub-maps (a node that opens another map) are references to other files or nested documents.
 - Whether a workspace-level file should hold actors and kinds shared across maps, and how a map stays self-describing if so.
-- Whether tracked values belong on moments, as drafted here, or on small nodes in the track lane. Moments are simpler to read and script. Nodes would let a reading belong to a flow without a separate `flowValues` structure.
+- Settled on 2026-12-12: tracked values belong on moments, as drafted here. Values that differ by flow are added in Phase 3.
 - Whether flow paths need per-step annotations (for example a condition on a branch), which would turn `path` from an array of IDs into an array of small objects.

@@ -53,7 +53,7 @@ Later additions would be `packages/cli`, `packages/mcp`, and `packages/viewer` (
 
 ## Technology choices
 
-These are recommendations to confirm in Phase 0. The preference throughout is for widely used, well-documented tools.
+The core stack of TypeScript, React, and Vite was chosen on 2026-12-12 and is confirmed with a short spike in Phase 0. The other rows are recommendations to confirm then. The preference throughout is for widely used, well-documented tools.
 
 | Area | Recommendation | Notes |
 | --- | --- | --- |
@@ -82,7 +82,7 @@ Things to account for:
 - **Base path.** A project site is served from `/Journease/`, so the build must set that base path. A custom domain removes it.
 - **Client-side routing.** Pages has no rewrite rules. Use hash-based routes, or the `404.html` fallback technique. Hash routes are the simpler starting point.
 - **No custom response headers.** A content security policy has to be set with a `<meta>` tag, and some header-only protections are unavailable.
-- **Shared origin.** Every project site of an account is served from the same origin (`<account>.github.io`). Browser storage and the OAuth authorized origin are scoped to the origin, not the path, so they are shared with any other site published under the same account. A custom domain gives Journease an origin of its own, and it is recommended before wider release.
+- **Shared origin.** Every project site of an account is served from the same origin (`<account>.github.io`). Browser storage and the OAuth authorized origin are scoped to the origin, not the path, so they are shared with any other site published under the same account. A custom domain gives Journease an origin of its own, so Journease moves to one before Google sign-in ships in Phase 2.
 - **Service limits.** Pages has soft limits on site size and bandwidth that a static app is unlikely to approach.
 
 ## Authentication and authorization

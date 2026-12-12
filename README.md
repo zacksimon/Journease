@@ -68,4 +68,4 @@ Setup instructions will be added with the Phase 0 scaffolding. The intended stac
 
 ## License
 
-No license has been chosen yet, which means default copyright applies. See the open decisions in the [product plan](docs/product-plan.md#open-decisions).
+Journease will be released under the MIT License. The `LICENSE` file is added before outside contributions are accepted, and until then default copyright applies. See the decisions in the [product plan](docs/product-plan.md#decisions).

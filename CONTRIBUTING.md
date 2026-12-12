@@ -7,7 +7,7 @@ The full process is in [docs/sdlc.md](docs/sdlc.md). This page is the short vers
 ## Before you start
 
 - Check existing issues, and open one before starting anything larger than a small fix, so the approach can be agreed first.
-- Note that the repository does not have a license yet. Until one is added, please hold off on substantial code contributions.
+- The project has chosen the MIT License, and the `LICENSE` file has not been added yet. Until it is, please hold off on substantial code contributions.
 
 ## Workflow
 
