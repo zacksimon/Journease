@@ -1,0 +1,52 @@
+name: Feature or improvement
+description: Propose something new or a change to existing behavior
+labels: ["type:feature", "needs-triage"]
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome
+      description: Who is this for, and what will they be able to do?
+      placeholder: As a service designer, I can ...
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Checkable statements that define done.
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - core (data model and operations)
+        - web (interface)
+        - storage
+        - auth
+        - infra
+        - docs
+        - not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: schema
+    attributes:
+      label: Does this change the map file format?
+      options:
+        - "No"
+        - "Yes, additive (new optional fields)"
+        - "Yes, needs a schema version bump"
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Sketches, references, alternatives considered.
